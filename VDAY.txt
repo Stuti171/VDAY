@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine 💖</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #ffe6eb;
+      text-align: center;
+      color: #C21807;
+    }
+    h1, h2 {
+      font-family: 'Great Vibes', cursive;
+    }
+    .quiz-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 20px auto;
+      width: 60%;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    button {
+      background-color: #C21807;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      margin: 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #ff3366;
+    }
+    .selected {
+      background-color: #28a745 !important; /* Green when selected */
+    }
+    input[type="text"] {
+      width: 80%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+    .closing {
+      margin-top: 40px;
+      font-size: 20px;
+      font-style: italic;
+    }
+  </style>
+  <script>
+    // Highlight selected answer in green
+    function selectAnswer(btn, group) {
+      const buttons = document.querySelectorAll('[data-group="'+group+'"]');
+      buttons.forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    }
+
+    // Collect answers and send via email
+    function showThankYou(event) {
+      event.preventDefault();
+
+      // Collect written answers
+      const song = document.getElementById("song").value;
+      const memory = document.getElementById("memory").value;
+      const nickname = document.getElementById("nickname").value;
+
+      // Build email body
+      let body = "💖 Valentine Quiz Responses 💖%0D%0A";
+      body += "Song: " + song + "%0D%0A";
+      body += "Memory: " + memory + "%0D%0A";
+      body += "Nickname: " + nickname + "%0D%0A";
+      body += "%0D%0AWith love 💌";
+
+      // Open mail client
+      window.location.href = "mailto:stutimassey7@gmail.com?subject=Valentine Quiz Response&body=" + body;
+
+      // Popup message
+      alert("💖 Thank you for playing, my love! Your answers are ready to send 💌");
+    }
+  </script>
+</head>
+<body>
+  <h1>Every answer is a piece of our love story…</h1>
+  <h2>My love, will you be my Valentine?</h2>
+  <button>Yes, forever 💖</button>
+  <button>Hmm… let’s play first 😉</button>
+
+  <!-- Quiz Form -->
+  <form onsubmit="showThankYou(event)">
+    <div class="quiz-card">
+      <h3>Where did we first meet?</h3>
+      <button type="button" data-group="q1" onclick="selectAnswer(this,'q1')">College</button>
+      <button type="button" data-group="q1" onclick="selectAnswer(this,'q1')">Office</button>
+      <button type="button" data-group="q1" onclick="selectAnswer(this,'q1')">Café</button>
+      <button type="button" data-group="q1" onclick="selectAnswer(this,'q1')">Park</button>
+    </div>
+
+    <div class="quiz-card">
+      <h3>What’s my comfort food?</h3>
+      <button type="button" data-group="q2" onclick="selectAnswer(this,'q2')">Pizza</button>
+      <button type="button" data-group="q2" onclick="selectAnswer(this,'q2')">Ice cream</button>
+      <button type="button" data-group="q2" onclick="selectAnswer(this,'q2')">Noodle Thukpa</button>
+      <button type="button" data-group="q2" onclick="selectAnswer(this,'q2')">Mom’s cooking</button>
+    </div>
+
+    <div class="quiz-card">
+      <h3>Who said “I love you” first?</h3>
+      <button type="button" data-group="q3" onclick="selectAnswer(this,'q3')">Me</button>
+      <button type="button" data-group="q3" onclick="selectAnswer(this,'q3')">You</button>
+      <button type="button" data-group="q3" onclick="selectAnswer(this,'q3')">We said it together</button>
+      <button type="button" data-group="q3" onclick="selectAnswer(this,'q3')">Still waiting 😜</button>
+    </div>
+
+    <div class="quiz-card">
+      <h3>If we could travel anywhere right now, where would I want to go?</h3>
+      <button type="button" data-group="q4" onclick="selectAnswer(this,'q4')">Hill station</button>
+      <button type="button" data-group="q4" onclick="selectAnswer(this,'q4')">Beach</button>
+      <button type="button" data-group="q4" onclick="selectAnswer(this,'q4')">City lights</button>
+      <button type="button" data-group="q4" onclick="selectAnswer(this,'q4')">Countryside</button>
+    </div>
+
+    <div class="quiz-card">
+      <h3>Who steals the blanket at night?</h3>
+      <button type="button" data-group="q5" onclick="selectAnswer(this,'q5')">Me</button>
+      <button type="button" data-group="q5" onclick="selectAnswer(this,'q5')">You</button>
+      <button type="button" data-group="q5" onclick="selectAnswer(this,'q5')">We fight for it</button>
+      <button type="button" data-group="q5" onclick="selectAnswer(this,'q5')">The blanket disappears mysteriously</button>
+    </div>
+
+    <div class="quiz-card">
+      <h3>Who takes longer to get ready?</h3>
+      <button type="button" data-group="q6" onclick="selectAnswer(this,'q6')">Me</button>
+      <button type="button" data-group="q6" onclick="selectAnswer(this,'q6')">You</button>
+      <button type="button" data-group="q6" onclick="selectAnswer(this,'q6')">Depends on the mood</button>
+      <button type="button" data-group="q6" onclick="selectAnswer(this,'q6')">Neither</button>
+    </div>
+
+    <div class="quiz-card">
+      <h3>What’s our favorite lazy weekend activity?</h3>
+      <button type="button" data-group="q7" onclick="selectAnswer(this,'q7')">Netflix & darru</button>
+      <button type="button" data-group="q7" onclick="selectAnswer(this,'q7')">Long walks</button>
+      <button type="button" data-group="q7" onclick="selectAnswer(this,'q7')">Cooking together</button>
+      <button type="button" data-group="q7" onclick="selectAnswer(this,'q7')">Sleeping in</button>
+    </div>
+
+    <!-- Reflection Section -->
+    <div class="quiz-card">
+      <h3>Answer these from the heart…</h3>
+      <input type="text" id="song" placeholder="Which song reminds you of us? 🎶"><br>
+      <input type="text" id="memory" placeholder="Your favorite memory of us 🌸"><br>
+      <input type="text" id="nickname" placeholder="Our couple nickname 💕"><br>
+    </div>
+
+    <!-- Final Submit -->
+    <div class="closing">
+      <p>No matter how you answer, you’re already my forever favorite. 💌</p>
+      <button type="submit">Final Submit ❤️</button>
+    </div>
+  </form>
+</body>
+</html>
